@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Settings - FinanceTracker</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ffinancetra7139back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Header Navigation -->
+    <header class="bg-surface border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="financial_dashboard.html" class="flex items-center space-x-2">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="text-xl font-semibold text-text-primary">FinanceTracker</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="financial_dashboard.html" class="text-text-secondary hover:text-primary transition-colors">Dashboard</a>
+                    <a href="transaction_management.html" class="text-text-secondary hover:text-primary transition-colors">Transactions</a>
+                    <a href="financial_reports.html" class="text-text-secondary hover:text-primary transition-colors">Reports</a>
+                    <a href="account_settings.html" class="text-primary font-medium">Settings</a>
+                </nav>
+                
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button class="flex items-center space-x-2 text-text-secondary hover:text-primary transition-colors touch-target">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="User Avatar" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <span class="hidden sm:block">John Doe</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button class="md:hidden p-2 rounded-md text-text-secondary hover:text-primary hover:bg-secondary-100 transition-colors touch-target">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <div class="flex items-center space-x-3 mb-2">
+                <div class="p-2 bg-primary-50 rounded-lg">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold text-text-primary">Account Settings</h1>
+                    <p class="text-text-secondary">Manage your profile, security, and preferences</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Container -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Settings Navigation (Desktop) -->
+            <div class="lg:col-span-1">
+                <div class="card sticky top-8">
+                    <nav class="space-y-2" id="settingsNav">
+                        <button class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg transition-colors bg-primary text-white" data-tab="profile">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                </svg>
+                                <span>Profile Information</span>
+                            </div>
+                        </button>
+                        
+                        <button class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg transition-colors text-text-secondary hover:bg-secondary-100" data-tab="security">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                </svg>
+                                <span>Security Settings</span>
+                            </div>
+                        </button>
+                        
+                        <button class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg transition-colors text-text-secondary hover:bg-secondary-100" data-tab="preferences">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"/>
+                                </svg>
+                                <span>Preferences</span>
+                            </div>
+                        </button>
+                        
+                        <button class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg transition-colors text-text-secondary hover:bg-secondary-100" data-tab="data">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                                </svg>
+                                <span>Data Management</span>
+                            </div>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Settings Content -->
+            <div class="lg:col-span-3">
+                <!-- Profile Information Tab -->
+                <div class="settings-tab-content" id="profile-tab">
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-semibold text-text-primary">Profile Information</h2>
+                            <div class="flex items-center space-x-2 text-sm text-success">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Profile verified</span>
+                            </div>
+                        </div>
+
+                        <form class="space-y-6" id="profileForm">
+                            <!-- Profile Picture -->
+                            <div class="flex items-center space-x-6">
+                                <div class="relative">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Profile Picture" class="w-20 h-20 rounded-full object-cover border-4 border-border" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <button type="button" class="absolute -bottom-1 -right-1 bg-primary text-white p-2 rounded-full hover:bg-primary-700 transition-colors touch-target">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-medium text-text-primary">Profile Picture</h3>
+                                    <p class="text-text-secondary text-sm">Update your profile photo</p>
+                                    <button type="button" class="mt-2 text-primary hover:text-primary-700 text-sm font-medium">
+                                        Change Photo
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Personal Information -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="firstName" class="block text-sm font-medium text-text-primary mb-2">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" class="input-field" value="John" required />
+                                </div>
+                                
+                                <div>
+                                    <label for="lastName" class="block text-sm font-medium text-text-primary mb-2">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" class="input-field" value="Doe" required />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="profileEmail" class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                                <input type="email" id="profileEmail" name="profileEmail" class="input-field" value="john.doe@example.com" required />
+                                <p class="mt-1 text-sm text-text-secondary">We'll send account updates to this email</p>
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-text-primary mb-2">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="input-field" value="+1 (555) 123-4567" placeholder="+1 (555) 123-4567" />
+                            </div>
+
+                            <div>
+                                <label for="bio" class="block text-sm font-medium text-text-primary mb-2">Bio</label>
+                                <textarea id="bio" name="bio" rows="3" class="input-field resize-none" placeholder="Tell us a bit about yourself...">Financial enthusiast focused on building wealth through smart budgeting and investment strategies.</textarea>
+                            </div>
+
+                            <div class="flex justify-end space-x-4">
+                                <button type="button" class="btn-secondary">Cancel</button>
+                                <button type="submit" class="btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Security Settings Tab -->
+                <div class="settings-tab-content hidden" id="security-tab">
+                    <div class="space-y-6">
+                        <!-- Password Change -->
+                        <div class="card">
+                            <h2 class="text-xl font-semibold text-text-primary mb-6">Change Password</h2>
+                            
+                            <form class="space-y-6" id="passwordForm">
+                                <div>
+                                    <label for="currentPassword" class="block text-sm font-medium text-text-primary mb-2">Current Password</label>
+                                    <div class="relative">
+                                        <input type="password" id="currentPassword" name="currentPassword" class="input-field pr-12" required />
+                                        <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center touch-target" onclick="togglePassword('currentPassword')">
+                                            <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="newPassword" class="block text-sm font-medium text-text-primary mb-2">New Password</label>
+                                    <div class="relative">
+                                        <input type="password" id="newPassword" name="newPassword" class="input-field pr-12" required />
+                                        <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center touch-target" onclick="togglePassword('newPassword')">
+                                            <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="confirmNewPassword" class="block text-sm font-medium text-text-primary mb-2">Confirm New Password</label>
+                                    <div class="relative">
+                                        <input type="password" id="confirmNewPassword" name="confirmNewPassword" class="input-field pr-12" required />
+                                        <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center touch-target" onclick="togglePassword('confirmNewPassword')">
+                                            <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-end">
+                                    <button type="submit" class="btn-primary">Update Password</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Two-Factor Authentication -->
+                        <div class="card">
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <h2 class="text-xl font-semibold text-text-primary">Two-Factor Authentication</h2>
+                                    <p class="text-text-secondary">Add an extra layer of security to your account</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-sm text-error">Disabled</span>
+                                    <div class="w-12 h-6 bg-secondary-200 rounded-full relative cursor-pointer" id="twoFactorToggle">
+                                        <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-200 shadow-sm"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-warning-50 border border-warning-100 rounded-lg p-4">
+                                <div class="flex items-start space-x-3">
+                                    <svg class="w-5 h-5 text-warning mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <div>
+                                        <h3 class="font-medium text-warning">Enhance Your Security</h3>
+                                        <p class="text-sm text-warning mt-1">Enable two-factor authentication to protect your financial data with an additional security layer.</p>
+                                        <button class="mt-2 text-sm font-medium text-warning hover:text-warning-600">
+                                            Set Up 2FA →
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Sessions -->
+                        <div class="card">
+                            <h2 class="text-xl font-semibold text-text-primary mb-6">Active Sessions</h2>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 border border-border rounded-lg">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="p-2 bg-success-50 rounded-lg">
+                                            <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-text-primary">Current Session</p>
+                                            <p class="text-sm text-text-secondary">Chrome on Windows • New York, NY</p>
+                                            <p class="text-sm text-text-secondary">Last active: Now</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 bg-success-100 text-success text-sm rounded-full">Active</span>
+                                </div>
+
+                                <div class="flex items-center justify-between p-4 border border-border rounded-lg">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="p-2 bg-secondary-100 rounded-lg">
+                                            <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-text-primary">Mobile App</p>
+                                            <p class="text-sm text-text-secondary">iPhone Safari • New York, NY</p>
+                                            <p class="text-sm text-text-secondary">Last active: 2 hours ago</p>
+                                        </div>
+                                    </div>
+                                    <button class="text-error hover:text-error-600 text-sm font-medium">
+                                        Revoke
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-6 border-t border-border">
+                                <button class="text-error hover:text-error-600 font-medium">
+                                    Sign out of all other sessions
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preferences Tab -->
+                <div class="settings-tab-content hidden" id="preferences-tab">
+                    <div class="space-y-6">
+                        <!-- Theme Settings -->
+                        <div class="card">
+                            <h2 class="text-xl font-semibold text-text-primary mb-6">Appearance</h2>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-4">Theme</label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                        <div class="relative">
+                                            <input type="radio" id="light-theme" name="theme" value="light" class="sr-only" checked />
+                                            <label for="light-theme" class="flex flex-col items-center p-4 border-2 border-primary bg-primary-50 rounded-lg cursor-pointer">
+                                                <div class="w-12 h-8 bg-white border border-border rounded mb-2"></div>
+                                                <span class="text-sm font-medium text-primary">Light</span>
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="relative">
+                                            <input type="radio" id="dark-theme" name="theme" value="dark" class="sr-only" />
+                                            <label for="dark-theme" class="flex flex-col items-center p-4 border-2 border-border hover:border-primary rounded-lg cursor-pointer transition-colors">
+                                                <div class="w-12 h-8 bg-gray-800 border border-gray-600 rounded mb-2"></div>
+                                                <span class="text-sm font-medium text-text-secondary">Dark</span>
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="relative">
+                                            <input type="radio" id="auto-theme" name="theme" value="auto" class="sr-only" />
+                                            <label for="auto-theme" class="flex flex-col items-center p-4 border-2 border-border hover:border-primary rounded-lg cursor-pointer transition-colors">
+                                                <div class="w-12 h-8 bg-gradient-to-r from-white to-gray-800 border border-border rounded mb-2"></div>
+                                                <span class="text-sm font-medium text-text-secondary">Auto</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Currency & Format Settings -->
+                        <div class="card">
+                            <h2 class="text-xl font-semibold text-text-primary mb-6">Currency & Format</h2>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="currency" class="block text-sm font-medium text-text-primary mb-2">Currency</label>
+                                    <select id="currency" name="currency" class="input-field">
+                                        <option value="USD" selected>USD - US Dollar ($)</option>
+                                        <option value="EUR">EUR - Euro (€)</option>
+                                        <option value="GBP">GBP - British Pound (£)</option>
+                                        <option value="CAD">CAD - Canadian Dollar (C$)</option>
+                                        <option value="AUD">AUD - Australian Dollar (A$)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="dateFormat" class="block text-sm font-medium text-text-primary mb-2">Date Format</label>
+                                    <select id="dateFormat" name="dateFormat" class="input-field">
+                                        <option value="MM/DD/YYYY" selected>MM/DD/YYYY (12/31/2025)</option>
+                                        <option value="DD/MM/YYYY">DD/MM/YYYY (31/12/2025)</option>
+                                        <option value="YYYY-MM-DD">YYYY-MM-DD (2025-12-31)</option>
+                                        <option value="MMM DD, YYYY">MMM DD, YYYY (Dec 31, 2025)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="numberFormat" class="block text-sm font-medium text-text-primary mb-2">Number Format</label>
+                                    <select id="numberFormat" name="numberFormat" class="input-field">
+                                        <option value="1,000.00" selected>1,000.00 (US Format)</option>
+                                        <option value="1.000,00">1.000,00 (European Format)</option>
+                                        <option value="1 000.00">1 000.00 (International Format)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notification Settings -->
+                        <div class="card">
+                            <h2 class="text-xl font-semibold text-text-primary mb-6">Notifications</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-medium text-text-primary">Daily Transaction Reminders</h3>
+                                        <p class="text-sm text-text-secondary">Get reminded to log your daily expenses</p>
+                                    </div>
+                                    <div class="w-12 h-6 bg-primary rounded-full relative cursor-pointer" id="dailyRemindersToggle">
+                                        <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 right-0.5 transition-transform duration-200 shadow-sm"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-medium text-text-primary">Weekly Reports</h3>
+                                        <p class="text-sm text-text-secondary">Receive weekly spending summaries</p>
+                                    </div>
+                                    <div class="w-12 h-6 bg-primary rounded-full relative cursor-pointer" id="weeklyReportsToggle">
+                                        <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 right-0.5 transition-transform duration-200 shadow-sm"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-medium text-text-primary">Budget Alerts</h3>
+                                        <p class="text-sm text-text-secondary">Get notified when approaching budget limits</p>
+                                    </div>
+                                    <div class="w-12 h-6 bg-secondary-200 rounded-full relative cursor-pointer" id="budgetAlertsToggle">
+                                        <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-200 shadow-sm"></div>
+                                    </div>
+                                </div>
+
+                                <div class="pl-4 border-l-2 border-secondary-200">
+                                    <div>
+                                        <label for="reminderTime" class="block text-sm font-medium text-text-primary mb-2">Daily Reminder Time</label>
+                                        <input type="time" id="reminderTime" name="reminderTime" class="input-field max-w-xs" value="18:00" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Language Settings -->
+                        <div class="card">
+                            <h2 class="text-xl font-semibold text-text-primary mb-6">Language & Region</h2>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="language" class="block text-sm font-medium text-text-primary mb-2">Language</label>
+                                    <select id="language" name="language" class="input-field">
+                                        <option value="en" selected>English</option>
+                                        <option value="es">Español</option>
+                                        <option value="fr">Français</option>
+                                        <option value="de">Deutsch</option>
+                                        <option value="it">Italiano</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="timezone" class="block text-sm font-medium text-text-primary mb-2">Timezone</label>
+                                    <select id="timezone" name="timezone" class="input-field">
+                                        <option value="America/New_York" selected>Eastern Time (ET)</option>
+                                        <option value="America/Chicago">Central Time (CT)</option>
+                                        <option value="America/Denver">Mountain Time (MT)</option>
+                                        <option value="America/Los_Angeles">Pacific Time (PT)</option>
+                                        <option value="UTC">UTC</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Management Tab -->
+                <div class="settings-tab-content hidden" id="data-tab">
+                    <div class="space-y-6">
+                        <!-- Export Data -->
+                        <div class="card">
+                            <h2 class="text-xl font-semibold text-text-primary mb-6">Export Your Data</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-accent-50 border border-accent-100 rounded-lg p-4">
+                                    <div class="flex items-start space-x-3">
+                                        <svg class="w-5 h-5 text-accent mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <div>
+                                            <h3 class="font-medium text-accent">Download Your Financial Data</h3>
+                                            <p class="text-sm text-accent mt-1">Export all your transactions, categories, and reports for backup or analysis.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <button class="flex items-center justify-center space-x-3 p-4 border-2 border-border hover:border-primary rounded-lg transition-colors group">
+                                        <svg class="w-6 h-6 text-success group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                        </svg>
+                                        <div class="text-left">
+                                            <p class="font-medium text-text-primary group-hover:text-primary">Export as Excel</p>
+                                            <p class="text-sm text-text-secondary">Download .xlsx file</p>
+                                        </div>
+                                    </button>
+
+                                    <button class="flex items-center justify-center space-x-3 p-4 border-2 border-border hover:border-primary rounded-lg transition-colors group">
+                                        <svg class="w-6 h-6 text-error group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                        </svg>
+                                        <div class="text-left">
+                                            <p class="font-medium text-text-primary group-hover:text-primary">Export as PDF</p>
+                                            <p class="text-sm text-text-secondary">Download .pdf report</p>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <div>
+                                    <label for="exportDateRange" class="block text-sm font-medium text-text-primary mb-2">Date Range</label>
+                                    <select id="exportDateRange" name="exportDateRange" class="input-field max-w-xs">
+                                        <option value="all">All Time</option>
+                                        <option value="year" selected>This Year</option>
+                                        <option value="month">This Month</option>
+                                        <option value="custom">Custom Range</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Privacy Controls -->
+                        <div class="card">
+                            <h2 class="text-xl font-semibold text-text-primary mb-6">Privacy Controls</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-medium text-text-primary">Data Analytics</h3>
+                                        <p class="text-sm text-text-secondary">Allow anonymous usage analytics to improve the app</p>
+                                    </div>
+                                    <div class="w-12 h-6 bg-primary rounded-full relative cursor-pointer" id="analyticsToggle">
+                                        <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 right-0.5 transition-transform duration-200 shadow-sm"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-medium text-text-primary">Marketing Communications</h3>
+                                        <p class="text-sm text-text-secondary">Receive tips and updates about financial management</p>
+                                    </div>
+                                    <div class="w-12 h-6 bg-secondary-200 rounded-full relative cursor-pointer" id="marketingToggle">
+                                        <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-200 shadow-sm"></div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-4 border-t border-border">
+                                    <button class="text-primary hover:text-primary-700 font-medium">
+                                        View Privacy Policy →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Danger Zone -->
+                        <div class="card border-error-100 bg-error-50">
+                            <h2 class="text-xl font-semibold text-error mb-6">Danger Zone</h2>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white border border-error-200 rounded-lg p-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h3 class="font-medium text-text-primary">Clear All Data</h3>
+                                            <p class="text-sm text-text-secondary">Remove all transactions and reset your account</p>
+                                        </div>
+                                        <button class="px-4 py-2 border border-error text-error hover:bg-error hover:text-white rounded-lg transition-colors">
+                                            Clear Data
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white border border-error-200 rounded-lg p-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h3 class="font-medium text-text-primary">Delete Account</h3>
+                                            <p class="text-sm text-text-secondary">Permanently delete your account and all data</p>
+                                        </div>
+                                        <button class="px-4 py-2 bg-error text-white hover:bg-error-600 rounded-lg transition-colors">
+                                            Delete Account
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 p-4 bg-warning-50 border border-warning-200 rounded-lg">
+                                <div class="flex items-start space-x-3">
+                                    <svg class="w-5 h-5 text-warning mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <div>
+                                        <h4 class="font-medium text-warning">Warning</h4>
+                                        <p class="text-sm text-warning mt-1">These actions cannot be undone. Please make sure you have exported your data before proceeding.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Toast -->
+    <div class="fixed top-4 right-4 bg-success text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50" id="successToast">
+        <div class="flex items-center space-x-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+            </svg>
+            <span>Settings saved successfully!</span>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50" id="confirmModal">
+        <div class="bg-surface rounded-lg p-6 max-w-md mx-4">
+            <div class="flex items-center space-x-3 mb-4">
+                <div class="p-2 bg-error-50 rounded-lg">
+                    <svg class="w-6 h-6 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-text-primary">Confirm Action</h3>
+            </div>
+            <p class="text-text-secondary mb-6" id="confirmMessage">Are you sure you want to proceed? This action cannot be undone.</p>
+            <div class="flex justify-end space-x-4">
+                <button class="btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+                <button class="btn-primary bg-error hover:bg-error-600" id="confirmButton">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.settings-tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            
+            // Update tab buttons
+            document.querySelectorAll('.settings-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('text-text-secondary', 'hover:bg-secondary-100');
+            });
+            
+            // Highlight active tab button
+            const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+            activeBtn.classList.add('bg-primary', 'text-white');
+            activeBtn.classList.remove('text-text-secondary', 'hover:bg-secondary-100');
+        }
+
+        // Add click listeners to tab buttons
+        document.querySelectorAll('.settings-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabName = btn.getAttribute('data-tab');
+                switchTab(tabName);
+            });
+        });
+
+        // Password visibility toggle
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const type = field.getAttribute('type') === 'password' ? 'text' : 'password';
+            field.setAttribute('type', type);
+        }
+
+        // Toggle switches
+        function setupToggle(toggleId, isActive = false) {
+            const toggle = document.getElementById(toggleId);
+            const slider = toggle.querySelector('div');
+            
+            if (isActive) {
+                toggle.classList.add('bg-primary');
+                toggle.classList.remove('bg-secondary-200');
+                slider.classList.add('translate-x-6');
+                slider.classList.remove('translate-x-0');
+            }
+            
+            toggle.addEventListener('click', () => {
+                const isCurrentlyActive = toggle.classList.contains('bg-primary');
+                
+                if (isCurrentlyActive) {
+                    toggle.classList.remove('bg-primary');
+                    toggle.classList.add('bg-secondary-200');
+                    slider.classList.remove('translate-x-6');
+                    slider.classList.add('translate-x-0');
+                } else {
+                    toggle.classList.add('bg-primary');
+                    toggle.classList.remove('bg-secondary-200');
+                    slider.classList.add('translate-x-6');
+                    slider.classList.remove('translate-x-0');
+                }
+                
+                showSuccessToast();
+            });
+        }
+
+        // Initialize toggles
+        setupToggle('dailyRemindersToggle', true);
+        setupToggle('weeklyReportsToggle', true);
+        setupToggle('budgetAlertsToggle', false);
+        setupToggle('twoFactorToggle', false);
+        setupToggle('analyticsToggle', true);
+        setupToggle('marketingToggle', false);
+
+        // Success toast
+        function showSuccessToast() {
+            const toast = document.getElementById('successToast');
+            toast.classList.remove('translate-x-full');
+            toast.classList.add('translate-x-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                toast.classList.remove('translate-x-0');
+            }, 3000);
+        }
+
+        // Form submissions
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showSuccessToast();
+        });
+
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showSuccessToast();
+        });
+
+        // Confirmation modal
+        function showConfirmModal(message, callback) {
+            document.getElementById('confirmMessage').textContent = message;
+            document.getElementById('confirmModal').classList.remove('hidden');
+            document.getElementById('confirmModal').classList.add('flex');
+            
+            document.getElementById('confirmButton').onclick = () => {
+                callback();
+                closeConfirmModal();
+            };
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+            document.getElementById('confirmModal').classList.remove('flex');
+        }
+
+        // Dangerous actions
+        document.querySelector('button:contains("Clear Data")') && document.querySelector('button:contains("Clear Data")').addEventListener('click', () => {
+            showConfirmModal('Are you sure you want to clear all your data? This action cannot be undone.', () => {
+                showSuccessToast();
+            });
+        });
+
+        document.querySelector('button:contains("Delete Account")') && document.querySelector('button:contains("Delete Account")').addEventListener('click', () => {
+            showConfirmModal('Are you sure you want to delete your account? All your data will be permanently removed.', () => {
+                window.location.href = 'user_login.html';
+            });
+        });
+
+        // Mobile responsive tabs (convert to accordion on small screens)
+        function handleMobileView() {
+            const settingsNav = document.getElementById('settingsNav');
+            const isMobile = window.innerWidth < 1024;
+            
+            if (isMobile) {
+                // Convert to accordion-style on mobile
+                settingsNav.classList.add('space-y-1');
+            } else {
+                settingsNav.classList.remove('space-y-1');
+            }
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', handleMobileView);
+        handleMobileView(); // Initial call
+
+        // Theme selection
+        document.querySelectorAll('input[name="theme"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                showSuccessToast();
+            });
+        });
+
+        // Export functionality
+        document.querySelectorAll('button:contains("Export")').forEach(btn => {
+            btn.addEventListener('click', () => {
+                showSuccessToast();
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
